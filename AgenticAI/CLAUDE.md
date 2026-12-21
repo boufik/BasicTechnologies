@@ -58,3 +58,8 @@ Do NOT wait to be asked! If a writer has no natural upper bound, build sharding 
 - Scraped corpora, where each stored item carries high volume of information (e.g., full body text of a blog). A few thousand items is already well past the limit.
 - Per-host scan results across a large address range, where output size is a function of the target list, NOT a constant.
 - Any accumulating log or trace file written across repeated runs.
+
+---
+
+## 6. Authoring
+Never add Co-Authored-By Claude or any AI attribution to commits, PRs or files.
