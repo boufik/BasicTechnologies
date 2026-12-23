@@ -1,7 +1,7 @@
 # 1. `docker ps`
 
 View important fields with:
-```
+```bash
 docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Status}}"
 ```
 
@@ -18,7 +18,7 @@ CONTAINER ID   IMAGE                             NAMES                          
 # 2. `docker inspect` for IPs
 
 View IP per container:
-```
+```bash
 docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(docker ps -q)
 ```
 
@@ -32,7 +32,7 @@ Output:
 ```
 
 # 3. `docker inspect` for restart policy
-```
+```bash
 docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} - {{.HostConfig.RestartPolicy.Name}}' $(docker ps -q)
 ```
 
@@ -41,3 +41,10 @@ Output:
 /vuln-web  -  172.17.0.2  -  always
 /mongodb1  -  172.17.0.3  -  unless-stopped
 ```
+
+If we want to change a restart policy to `no` for example, run:
+```bash
+docker update --restart no <container>
+```
+In this case, `no` means Docker never auto-starts it, so it stays down across reboots and only runs when we explicitly `docker start` it (or `docker run` a fresh one).
+The change applies immediately and survives reboots itself, no restart or recreation needed.
